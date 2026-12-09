@@ -205,6 +205,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, SCStreamDelegate, SCStreamOu
     }
     
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        if SCContext.streamType == .microphone {
+            MicrophoneRecorder.shared.onFinished = { sender.reply(toApplicationShouldTerminate: true) }
+            MicrophoneRecorder.shared.stop()
+            return .terminateLater
+        }
         guard WebcamRecorder.shared.isBusy || WebcamScreenRecorder.shared.isBusy else { return .terminateNow }
         if webcamTerminationObserver == nil {
             let states = WebcamScreenRecorder.shared.isBusy
@@ -354,8 +359,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, SCStreamDelegate, SCStreamOu
         }
         KeyboardShortcuts.onKeyDown(for: .saveFrame) { if SCContext.stream != nil { SCContext.saveFrame = true }}
         KeyboardShortcuts.onKeyDown(for: .screenMagnifier) { if SCContext.stream != nil { SCContext.isMagnifierEnabled.toggle() }}
-        KeyboardShortcuts.onKeyDown(for: .stop) { if SCContext.stream != nil || WebcamRecorder.shared.isBusy || WebcamScreenRecorder.shared.isBusy { SCContext.stopRecording() }}
-        KeyboardShortcuts.onKeyDown(for: .pauseResume) { if SCContext.stream != nil || WebcamRecorder.shared.isBusy || WebcamScreenRecorder.shared.isBusy { SCContext.pauseRecording() }}
+        KeyboardShortcuts.onKeyDown(for: .stop) { if SCContext.stream != nil || SCContext.streamType == .microphone || WebcamRecorder.shared.isBusy || WebcamScreenRecorder.shared.isBusy { SCContext.stopRecording() }}
+        KeyboardShortcuts.onKeyDown(for: .pauseResume) { if SCContext.stream != nil || SCContext.streamType == .microphone || WebcamRecorder.shared.isBusy || WebcamScreenRecorder.shared.isBusy { SCContext.pauseRecording() }}
         KeyboardShortcuts.onKeyDown(for: .toggleMicMute) {
             if SCContext.stream != nil && ud.bool(forKey: "recordMic") {
                 SCContext.toggleMicrophoneMute()
@@ -437,7 +442,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, SCStreamDelegate, SCStreamOu
             let w2 = w1.filter({ !$0.title.contains(".qma") })
             if (!w1.isEmpty && w2.isEmpty) || w1.isEmpty {
                 let offset = (!showOnDock && !showMenubar) ? 127 : 0
-                let width = isMacOS12 ? 928 : 1184
+                let width = isMacOS12 ? 1055 : 1311
                 let mainPanel = EscPanel(contentRect: NSRect(x: 0, y: 0, width: width + offset, height: 100), styleMask: [.fullSizeContentView, .nonactivatingPanel], backing: .buffered, defer: false)
                 mainPanel.contentView = NSHostingView(rootView: ContentView())
                 mainPanel.title = "QuickRecorder".local
@@ -520,10 +525,10 @@ func getStatusBarWidth() -> CGFloat {
     case nil: width = miniStatusBar ? 36.0 : 36.0
     case .idevice: width = miniStatusBar ? 68.0 : 138.0
     case .systemaudio: width = miniStatusBar ? 68.0 : 114.0
-    case .camera: width = miniStatusBar ? 68.0 : 114.0
+    case .camera, .microphone: width = miniStatusBar ? 68.0 : 114.0
     default: width = miniStatusBar ? 78.0 : 158.0
     }
-    if SCContext.streamType != nil && ud.bool(forKey: "recordMic") && SCContext.streamType != .idevice && SCContext.streamType != .camera {
+    if SCContext.streamType != nil && ud.bool(forKey: "recordMic") && SCContext.streamType != .idevice && SCContext.streamType != .camera && SCContext.streamType != .microphone {
         width += 20.0
     }
     return width
@@ -740,6 +745,6 @@ enum ColSpace: String { case delault, srgb, p3, bt709, bt2020 }
 
 enum Encoder: String { case h264, h265 }
 
-enum StreamType: Int { case screen, window, windows, application, screenarea, systemaudio, idevice, camera }
+enum StreamType: Int { case screen, window, windows, application, screenarea, systemaudio, idevice, camera, microphone }
 
 enum BackgroundType: String { case wallpaper, clear, black, white, red, green, yellow, orange, gray, blue, custom }

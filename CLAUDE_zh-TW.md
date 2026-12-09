@@ -25,7 +25,7 @@ App「關於」視窗的原始碼連結，以及 `Info.plist` 的更新來源 UR
 - **開發建置並執行：** `./build.sh`。Debug 建置、不簽章，複製到
   `/Applications/QuickRecorder-Dev.app` 後在前景執行（日誌輸出到 stdout）。
 - **發布 DMG：** `./build-release.sh`。arm64 Release 建置、ad-hoc 簽章，輸出在
-  `build-release/`（已列入 gitignore）。DMG 路徑與磁碟區名稱中的版本字串 `1.8.4` 是
+  `build-release/`（已列入 gitignore）。DMG 路徑與磁碟區名稱中的版本字串 是
   **寫死的**。發版時要與 `QuickRecorder.xcodeproj/project.pbxproj` 的 `MARKETING_VERSION`、
   `CURRENT_PROJECT_VERSION` 和 `CHANGELOG.md` 一起更新。
   在 `appcast.xml` 發布 Sparkle 更新另需已發布的產物及其有效 EdDSA 簽章；
@@ -58,7 +58,7 @@ Webcam 驗收仍需實際錄影與播放、Mode 2 的影音同步量測，以及
 
 此專案使用 Swift Package Manager，包含以下相依套件：
 
-- **Sparkle**（2.10.0 以上，同一 major）：自動更新框架。更新來源為 `QuickRecorder/Info.plist`
+- **Sparkle**（2.10.1 以上，同一 major）：自動更新框架。更新來源為 `QuickRecorder/Info.plist`
   的 `SUFeedURL`（指向本 repo 的 `appcast.xml`）
 - **KeyboardShortcuts**（3.1.0 以上，同一 major）：全域鍵盤快捷鍵處理。
   需要 swift-tools 6.2（Xcode 26 以上）

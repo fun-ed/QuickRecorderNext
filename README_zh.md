@@ -25,7 +25,7 @@
 - macOS 12.3 及更高版本  
 
 ### 安装:
-可[点此前往](https://github.com/fun-ed/QuickRecorderNext/releases/latest)下载本分支的最新版 DMG。QuickRecorder 1.8.4 是 build 184，目前仅提供 arm64 版本。打开 DMG，将 `QuickRecorder.app` 拖入“应用程序”文件夹.
+可[点此前往](https://github.com/fun-ed/QuickRecorderNext/releases/latest)下载本分支的最新版 DMG。QuickRecorder 1.9.0 是 build 190，目前仅提供 arm64 版本。打开 DMG，将 `QuickRecorder.app` 拖入“应用程序”文件夹.
 
 Homebrew tap 安装的是**上游**版本, 而非本分支:
 
@@ -41,8 +41,8 @@ brew install lihaoyun6/tap/quickrecorder
 ./build-release.sh   # arm64 Release 构建, 在 build-release/ 生成 ad-hoc 签名的 DMG
 ```
 
-1.8.4 Release DMG 仅做 ad-hoc 签名, 未经公证. 首次启动若被 macOS 阻止, 请在 **系统设置 > 隐私与安全性** 中允许.
-1.8.4 请从 GitHub Releases 下载。没有对应产物的有效签名前，不发布 Sparkle 更新项。
+1.9.0 Release DMG 仅做 ad-hoc 签名, 未经公证. 首次启动若被 macOS 阻止, 请在 **系统设置 > 隐私与安全性** 中允许.
+1.9.0 请从 GitHub Releases 下载。没有对应产物的有效签名前，不发布 Sparkle 更新项。
 
 
 ### 特色 / 使用:
@@ -56,6 +56,8 @@ brew install lihaoyun6/tap/quickrecorder
 ### Webcam 录制
 
 打开主面板，选择 **Webcam** 进行仅摄像头录制，或选择 **摄像头＋屏幕（Webcam + Screen）**，将摄像头画面合成到一个显示器录制中。这是独立录制模式，不是现有屏幕／窗口录制流程中的叠加选项.
+
+**仅录制麦克风**使用 macOS 默认输入设备，支持 MP3、AAC (.m4a) 和无损 ALAC (.m4a)。选择格式后开始录音，可通过录制控制项暂停、继续或停止。只需麦克风权限。
 
 **Webcam** 支持 macOS 12.3 及更高版本。选择摄像头，并可选麦克风。此模式不需要“屏幕录制”权限，也不录制系统声音；不支持麦克风静音、回声消除、HDR 或透明视频。先开始预览，再选择“开始录制”。输出为 SDR MOV。“镜像预览”只影响预览，不会镜像保存的视频。需要摄像头权限；选择麦克风时还需要麦克风权限.
 

@@ -1,5 +1,17 @@
 # 更新日誌
 
+## [1.9.0] - 2026-12-09
+
+### 新功能
+
+- 新增「僅錄製麥克風」，使用 macOS 的預設輸入裝置，支援 MP3、AAC (.m4a) 和無損 ALAC (.m4a)。只需麥克風權限。
+- 支援暫停、繼續、停止及共用快捷鍵。若 MP3 轉檔失敗，保留原始 M4A 並顯示檔案位置。
+
+### 依賴與發行
+
+- Sparkle 由 2.10.0 更新至 2.10.1。KeyboardShortcuts、SwiftLAME、AECAudioStream 與 MatrixColorSelector 已是目前相容範圍內的最新版本或指定分支的最新提交。
+- 版本升至 1.9.0，build 190。arm64 DMG 採用 ad-hoc 簽章，透過 GitHub Release 手動下載。
+
 ## [1.8.4] - 2026-10-13
 
 ### 修復

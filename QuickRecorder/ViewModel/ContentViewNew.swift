@@ -197,6 +197,8 @@ struct ContentViewNew: View {
                         .background(.primary.opacity(0.00001))
                     }.frame(height: 80)
                     Divider().frame(height: 70)
+                    MicrophoneOnlySelector()
+                    Divider().frame(height: 70)
                     Button(action: {
                         guard !SCContext.isRecording else { return }
                         PopoverState.shared.isShowing = false

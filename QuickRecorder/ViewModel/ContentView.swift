@@ -161,6 +161,8 @@ struct ContentView: View {
                         }
                         Divider().frame(height: 70)
                     }
+                    MicrophoneOnlySelector()
+                    Divider().frame(height: 70)
                     Button(action: {
                         closeMainWindow()
                         appDelegate.createNewWindow(view: ScreenSelector(), title: "Screen Selector".local)
@@ -266,6 +268,31 @@ struct ContentView: View {
                 .padding([.horizontal, .top], 7)
             }
         }.focusable(false)
+    }
+}
+
+struct MicrophoneOnlySelector: View {
+    @State private var showsFormats = false
+
+    var body: some View {
+        Button { showsFormats = true } label: {
+            SelectorView(title: "Microphone Only".local, symbol: "mic").cornerRadius(8)
+        }
+        .buttonStyle(.plain)
+        .popover(isPresented: $showsFormats) {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Uses the system default microphone.".local)
+                Button("MP3") { start(.mp3) }
+                Button("AAC (.m4a)") { start(.aac) }
+                Button("ALAC (.m4a)") { start(.alac) }
+            }
+            .padding()
+        }
+    }
+
+    private func start(_ format: AudioFormat) {
+        showsFormats = false
+        Task { await MicrophoneRecorder.shared.start(format: format) }
     }
 }
 

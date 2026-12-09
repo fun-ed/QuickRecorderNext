@@ -25,7 +25,7 @@
 - macOS 12.3 and Later
 
 ### Install:
-Download the latest release DMG of this fork [here](https://github.com/fun-ed/QuickRecorderNext/releases/latest). QuickRecorder 1.8.4 is build 184 and is available for arm64 only. Open the DMG and drag `QuickRecorder.app` to the Applications folder.
+Download the latest release DMG of this fork [here](https://github.com/fun-ed/QuickRecorderNext/releases/latest). QuickRecorder 1.9.0 is build 190 and is available for arm64 only. Open the DMG and drag `QuickRecorder.app` to the Applications folder.
 
 The Homebrew tap installs the **upstream** build, not this fork:
 
@@ -41,8 +41,8 @@ Requires Xcode 26 or later (KeyboardShortcuts 3.x needs swift-tools 6.2).
 ./build-release.sh   # arm64 Release build, ad-hoc signed DMG in build-release/
 ```
 
-The 1.8.4 release DMG is ad-hoc signed, not notarized. On first launch, macOS may block it; allow it in **System Settings > Privacy & Security**.
-Use GitHub Releases for 1.8.4. A Sparkle update-feed entry is not published until a matching
+The 1.9.0 release DMG is ad-hoc signed, not notarized. On first launch, macOS may block it; allow it in **System Settings > Privacy & Security**.
+Use GitHub Releases for 1.9.0. A Sparkle update-feed entry is not published until a matching
 artifact signature is available.
 
 
@@ -56,6 +56,8 @@ artifact signature is available.
 ### Webcam recording
 
 Open the main panel and choose **Webcam** for webcam-only recording or **Webcam + Screen** to record a display with a webcam picture-in-picture. These are separate recording modes, not options in the existing screen/window capture flow.
+
+**Microphone Only** records the default macOS input in MP3, AAC (.m4a), or lossless ALAC (.m4a). Select a format to start, then use the recording controls to pause, resume, or stop. Only microphone permission is required.
 
 **Webcam** works on macOS 12.3 and later. Select a camera and, if wanted, a microphone. It does not need Screen Recording permission or capture system audio. Microphone mute, echo cancellation, HDR, and alpha transparency are not supported. Start the preview, then choose **Start recording**. The saved video is SDR MOV. **Mirror preview** affects only the preview, not the saved video. Camera permission is required; microphone permission is needed if you select a microphone.
 

@@ -364,3 +364,6 @@
 "Capture sources" = "擷取來源";
 "Preview" = "預覽";
 "Picture-in-picture" = "子母畫面";
+"Microphone Only" = "僅錄製麥克風";
+"Uses the system default microphone." = "使用系統預設麥克風。";
+"No audio recorded." = "沒有錄到音訊。";

@@ -347,6 +347,9 @@ class SCContext {
             timePassed = WebcamScreenRecorder.shared.recordedDuration
             return formatter.string(from: timePassed) ?? "Unknown".local
         }
+        if streamType == .microphone {
+            return formatter.string(from: MicrophoneRecorder.shared.recordedDuration) ?? "Unknown".local
+        }
         if streamType == .camera {
             timePassed = WebcamRecorder.shared.recordedDuration
             return formatter.string(from: timePassed) ?? "Unknown".local
@@ -365,6 +368,10 @@ class SCContext {
     }
     
     static func pauseRecording() {
+        if streamType == .microphone {
+            MicrophoneRecorder.shared.pauseOrResume()
+            return
+        }
         if WebcamScreenRecorder.shared.isBusy {
             WebcamScreenRecorder.shared.pauseRecording()
             return
@@ -382,6 +389,10 @@ class SCContext {
     }
     
     static func stopRecording() {
+        if streamType == .microphone {
+            MicrophoneRecorder.shared.stop()
+            return
+        }
         if WebcamScreenRecorder.shared.isBusy {
             WebcamScreenRecorder.shared.stopRecording()
             return
@@ -632,7 +643,7 @@ class SCContext {
     }
 
     static func toggleMicrophoneMute() {
-        guard streamType != nil && ud.bool(forKey: "recordMic") && streamType != .idevice && streamType != .camera && !WebcamScreenRecorder.shared.isBusy else { return }
+        guard streamType != nil && ud.bool(forKey: "recordMic") && streamType != .idevice && streamType != .camera && streamType != .microphone && !WebcamScreenRecorder.shared.isBusy else { return }
         isMicMuted.toggle()
         PopoverState.shared.isMicMuted = isMicMuted
     }

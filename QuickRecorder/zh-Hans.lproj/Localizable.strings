@@ -366,3 +366,6 @@
 "Capture sources" = "捕获来源";
 "Preview" = "预览";
 "Picture-in-picture" = "画中画";
+"Microphone Only" = "仅录制麦克风";
+"Uses the system default microphone." = "使用系统默认麦克风。";
+"No audio recorded." = "没有录到音频。";

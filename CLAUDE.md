@@ -25,7 +25,7 @@ Full Xcode (not just Command Line Tools) is required. Scheme: `QuickRecorder`.
 - **Dev build + run:** `./build.sh` — Debug build, unsigned, copies the app to
   `/Applications/QuickRecorder-Dev.app` and runs it in the foreground (logs to stdout).
 - **Release DMG:** `./build-release.sh` — arm64 Release build, ad-hoc signed, output in
-  `build-release/` (gitignored). The version string `1.8.4` is **hardcoded** in the DMG
+  `build-release/` (gitignored). The version string is **hardcoded** in the DMG
   path and volume name; update it together with `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION`
   in `QuickRecorder.xcodeproj/project.pbxproj` and `CHANGELOG.md`.
   Publishing a Sparkle update in `appcast.xml` separately requires a published artifact
@@ -61,7 +61,7 @@ with `ffprobe` (duration should match wall-clock time).
 
 This project uses Swift Package Manager with the following dependencies:
 
-- **Sparkle** (2.10.0+, up to next major): Auto-update framework. Feed URL is `SUFeedURL`
+- **Sparkle** (2.10.1+, up to next major): Auto-update framework. Feed URL is `SUFeedURL`
   in `QuickRecorder/Info.plist` (points at this repo's `appcast.xml`)
 - **KeyboardShortcuts** (3.1.0+, up to next major): Global keyboard shortcut handling.
   Needs swift-tools 6.2 (Xcode 26+)

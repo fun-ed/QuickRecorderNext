@@ -28,11 +28,12 @@ struct StatusBarItem: View {
     //@AppStorage("highlightMouse") private var highlightMouse: Bool = false
     private var appDelegate = AppDelegate.shared
 
-    private var usesDedicatedWebcamControls: Bool {
-        SCContext.streamType == .camera || webcamScreenRecorder.isBusy
+    private var hidesCameraAndMicControls: Bool {
+        SCContext.streamType == .camera || SCContext.streamType == .microphone || webcamScreenRecorder.isBusy
     }
 
     private var pauseUnavailable: Bool {
+        if SCContext.streamType == .microphone { return MicrophoneRecorder.shared.isFinishing }
         if webcamScreenRecorder.isBusy {
             return webcamScreenRecorder.state != .recording && webcamScreenRecorder.state != .paused
         }
@@ -80,7 +81,7 @@ struct StatusBarItem: View {
                                     .disabled(pauseUnavailable)
 
                                     // Add microphone toggle button for audio recording with mic
-                                    if ud.bool(forKey: "recordMic") && SCContext.streamType != .idevice && !usesDedicatedWebcamControls {
+                                    if ud.bool(forKey: "recordMic") && SCContext.streamType != .idevice && !hidesCameraAndMicControls {
                                         Button(action: {
                                             SCContext.toggleMicrophoneMute()
                                         }, label: {
@@ -104,7 +105,7 @@ struct StatusBarItem: View {
                                             .opacity(deviceWindowIsShowing ? 1 : 0.7)
                                     }).buttonStyle(.plain)
                                 }
-                                if SCContext.streamType != .systemaudio && SCContext.streamType != .idevice && SCContext.streamType != .window && !usesDedicatedWebcamControls {
+                                if SCContext.streamType != .systemaudio && SCContext.streamType != .idevice && SCContext.streamType != .window && !hidesCameraAndMicControls {
                                     Button(action:{
                                         popoverState.isShowing = true
                                     }, label: {
@@ -152,7 +153,7 @@ struct StatusBarItem: View {
                                     .disabled(pauseUnavailable)
 
                                     // Add microphone toggle button for audio recording with mic
-                                    if ud.bool(forKey: "recordMic") && SCContext.streamType != .idevice && !usesDedicatedWebcamControls {
+                                    if ud.bool(forKey: "recordMic") && SCContext.streamType != .idevice && !hidesCameraAndMicControls {
                                         Button(action: {
                                             SCContext.toggleMicrophoneMute()
                                         }, label: {
@@ -176,7 +177,7 @@ struct StatusBarItem: View {
                     CameraPopoverView(closePopover: { popoverState.isShowing = false })
                 }
                 .onReceive(updateTimer) { t in
-                    recordingLength = webcamRecorder.state == .finishing || webcamScreenRecorder.state == .finishing
+                    recordingLength = webcamRecorder.state == .finishing || webcamScreenRecorder.state == .finishing || MicrophoneRecorder.shared.isFinishing
                         ? "Saving…".local : SCContext.getRecordingLength()
                     let timePassed = webcamScreenRecorder.isBusy
                         ? webcamScreenRecorder.recordedDuration
@@ -199,7 +200,7 @@ struct StatusBarItem: View {
                     }
                 }
                 if !miniStatusBar {
-                    if SCContext.streamType != .systemaudio && !usesDedicatedWebcamControls {
+                    if SCContext.streamType != .systemaudio && !hidesCameraAndMicControls {
                         if SCContext.streamType != .idevice {
                             Button(action:{
                                 popoverState.isShowing = true
