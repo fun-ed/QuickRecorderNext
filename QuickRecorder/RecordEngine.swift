@@ -150,6 +150,7 @@ extension AppDelegate {
         SCContext.isPaused = false
         SCContext.isResume = false
         DispatchQueue.main.async {
+            PopoverState.shared.isPaused = false
             PopoverState.shared.isMicMuted = SCContext.isMicMuted
         }
 

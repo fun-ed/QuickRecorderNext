@@ -58,7 +58,7 @@ Webcam 驗收仍需實際錄影與播放、Mode 2 的影音同步量測，以及
 
 此專案使用 Swift Package Manager，包含以下相依套件：
 
-- **Sparkle**（2.10.1 以上，同一 major）：自動更新框架。更新來源為 `QuickRecorder/Info.plist`
+- **Sparkle**（2.11.1 以上，同一 major）：自動更新框架。更新來源為 `QuickRecorder/Info.plist`
   的 `SUFeedURL`（指向本 repo 的 `appcast.xml`）
 - **KeyboardShortcuts**（3.1.0 以上，同一 major）：全域鍵盤快捷鍵處理。
   需要 swift-tools 6.2（Xcode 26 以上）

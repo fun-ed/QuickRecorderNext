@@ -1,5 +1,16 @@
 # 更新日誌
 
+## [1.9.1] - 2026-12-24
+
+### 修復
+
+- 修正暫停後直接停止錄影，再次開始錄影時，狀態列仍顯示繼續錄影圖示的問題。開始與停止錄影時均重設 UI 暫停狀態，普通與精簡狀態列適用。
+
+### 依賴與發行
+
+- Sparkle 由 2.10.1 更新至 2.11.1，包含 delta update 與簽章解碼的安全性修正。KeyboardShortcuts、SwiftLAME、AECAudioStream 與 MatrixColorSelector 已是目前相容範圍或指定分支的最新版本。
+- 版本升至 1.9.1，build 191。arm64 DMG 採用 ad-hoc 簽章，透過 GitHub Release 手動下載。
+
 ## [1.9.0] - 2026-12-09
 
 ### 新功能

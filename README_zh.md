@@ -25,7 +25,7 @@
 - macOS 12.3 及更高版本  
 
 ### 安装:
-可[点此前往](https://github.com/fun-ed/QuickRecorderNext/releases/latest)下载本分支的最新版 DMG。QuickRecorder 1.9.0 是 build 190，目前仅提供 arm64 版本。打开 DMG，将 `QuickRecorder.app` 拖入“应用程序”文件夹.
+可[点此前往](https://github.com/fun-ed/QuickRecorderNext/releases/latest)下载本分支的最新版 DMG。QuickRecorder 1.9.1 是 build 191，目前仅提供 arm64 版本。打开 DMG，将 `QuickRecorder.app` 拖入“应用程序”文件夹.
 
 Homebrew tap 安装的是**上游**版本, 而非本分支:
 
@@ -41,11 +41,12 @@ brew install lihaoyun6/tap/quickrecorder
 ./build-release.sh   # arm64 Release 构建, 在 build-release/ 生成 ad-hoc 签名的 DMG
 ```
 
-1.9.0 Release DMG 仅做 ad-hoc 签名, 未经公证. 首次启动若被 macOS 阻止, 请在 **系统设置 > 隐私与安全性** 中允许.
-1.9.0 请从 GitHub Releases 下载。没有对应产物的有效签名前，不发布 Sparkle 更新项。
+1.9.1 Release DMG 仅做 ad-hoc 签名, 未经公证. 首次启动若被 macOS 阻止, 请在 **系统设置 > 隐私与安全性** 中允许.
+1.9.1 请从 GitHub Releases 下载。没有对应产物的有效签名前，不发布 Sparkle 更新项。
 
 
 ### 特色 / 使用:
+- 1.9.1 修复暂停后直接停止并重新开始录制时，菜单栏暂停／继续按钮图标显示错误的问题。
 - 使用 SwiftUI 编写, 体积小巧轻量化. 软件大小仅有不到 10MB, 无任何累赘功能. 
 
 - 支持窗口录制, App 录制, 录制移动设备等; 支持窗口声音内录, 鼠标高亮, 隐藏桌面文件等功能. 

@@ -61,7 +61,7 @@ with `ffprobe` (duration should match wall-clock time).
 
 This project uses Swift Package Manager with the following dependencies:
 
-- **Sparkle** (2.10.1+, up to next major): Auto-update framework. Feed URL is `SUFeedURL`
+- **Sparkle** (2.11.1+, up to next major): Auto-update framework. Feed URL is `SUFeedURL`
   in `QuickRecorder/Info.plist` (points at this repo's `appcast.xml`)
 - **KeyboardShortcuts** (3.1.0+, up to next major): Global keyboard shortcut handling.
   Needs swift-tools 6.2 (Xcode 26+)

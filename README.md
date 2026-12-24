@@ -25,7 +25,7 @@
 - macOS 12.3 and Later
 
 ### Install:
-Download the latest release DMG of this fork [here](https://github.com/fun-ed/QuickRecorderNext/releases/latest). QuickRecorder 1.9.0 is build 190 and is available for arm64 only. Open the DMG and drag `QuickRecorder.app` to the Applications folder.
+Download the latest release DMG of this fork [here](https://github.com/fun-ed/QuickRecorderNext/releases/latest). QuickRecorder 1.9.1 is build 191 and is available for arm64 only. Open the DMG and drag `QuickRecorder.app` to the Applications folder.
 
 The Homebrew tap installs the **upstream** build, not this fork:
 
@@ -41,13 +41,14 @@ Requires Xcode 26 or later (KeyboardShortcuts 3.x needs swift-tools 6.2).
 ./build-release.sh   # arm64 Release build, ad-hoc signed DMG in build-release/
 ```
 
-The 1.9.0 release DMG is ad-hoc signed, not notarized. On first launch, macOS may block it; allow it in **System Settings > Privacy & Security**.
-Use GitHub Releases for 1.9.0. A Sparkle update-feed entry is not published until a matching
+The 1.9.1 release DMG is ad-hoc signed, not notarized. On first launch, macOS may block it; allow it in **System Settings > Privacy & Security**.
+Use GitHub Releases for 1.9.1. A Sparkle update-feed entry is not published until a matching
 artifact signature is available.
 
 
 ### Features/Usage:
 - You can use QuickRecorder to record your screens / windows / applications / mobile devices... etc.
+- Version 1.9.1 fixes the menu bar Pause/Resume icon when starting a new recording after stopping a paused recording.
 
 - QuickRecorder supports driver-free audio loopback recording, mouse highlighting, screen magnifier and many more useful features.  
 - The new **"[Presenter Overlay](https://support.apple.com/guide/facetime/presenter-overlay-video-conferencing-fctm6333f4bd/mac)"** in macOS 14 was fully supported by QuickRecorder, which can overlay the camera in real time on your recording *(macOS 12/13 can only use camera floating window)*  

@@ -537,6 +537,7 @@ class SCContext {
         }
         
         isPaused = false
+        PopoverState.shared.isPaused = false
         hideMousePointer = false
         window = nil
         screen = nil
